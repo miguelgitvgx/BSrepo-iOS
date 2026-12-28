@@ -6,7 +6,7 @@ on:
 
 jobs:
   build:
-    runs-on: macos-latest   # runner macOS actual (Xcode con SDK iOS 27)
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
 
@@ -31,6 +31,4 @@ jobs:
         with:
           name: BSDodge-dylib
           path: out/BSDodge.dylib
-
-[exit 0]
-{"type":"terminal","terminalId":"a1af1616-c131-4c56-9683-da42f5c17cf1"}
+          
