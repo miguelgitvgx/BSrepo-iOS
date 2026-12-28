@@ -1,0 +1,9 @@
+Package: com.yourname.bsdodge
+Name: BSDodge
+Version: 0.1.0
+Architecture: iphoneos-arm64
+Description: Autododge + auto-aim predictivo para Brawl Stars (esqueleto)
+Maintainer: yourname
+Author: yourname
+Section: Tweaks
+Depends: firmware (>= 14.0)

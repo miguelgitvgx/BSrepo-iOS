@@ -1,0 +1,36 @@
+name: build-dylib
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest   # runner macOS actual (Xcode con SDK iOS 27)
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Theos
+        run: |
+          echo -e "\n" | bash -c "$(curl -fsSL https://raw.githubusercontent.com/theos/theos/master/bin/install-theos)" || true
+          if [ ! -d "$HOME/theos" ]; then
+            git clone --recursive https://github.com/theos/theos.git "$HOME/theos"
+          fi
+          brew install ldid xz || true
+
+      - name: Build
+        run: |
+          make THEOS="$HOME/theos"
+          mkdir -p out
+          DYLIB=$(find .theos -name 'BSDodge.dylib' -type f | head -n 1)
+          echo "dylib: $DYLIB"
+          cp "$DYLIB" out/BSDodge.dylib
+          lipo -info out/BSDodge.dylib || true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BSDodge-dylib
+          path: out/BSDodge.dylib
+
+[exit 0]
+{"type":"terminal","terminalId":"a1af1616-c131-4c56-9683-da42f5c17cf1"}
