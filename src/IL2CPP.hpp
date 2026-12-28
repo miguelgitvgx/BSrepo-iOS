@@ -80,4 +80,11 @@ inline T read(void* obj, size_t off) {
 template <typename T>
 inline void write(void* obj, size_t off, T v) {
   *reinterpret_cast<T*>(reinterpret_cast<uint8_t*>(obj) + off) = v;
-}
+  namespace il2 {
+  using ::api;
+  using ::findClass;
+  using ::fieldOffset;
+  using ::staticPtr;
+  using ::read;
+  using ::write;
+} // namespace il2
