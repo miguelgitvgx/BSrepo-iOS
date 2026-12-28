@@ -4,28 +4,31 @@ on:
   push:
   workflow_dispatch:
 
+env:
+  THEOS: /home/runner/theos
+  CI: "1"
+
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install Theos
+      - name: Install Theos (Linux)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          echo -e "\n" | bash -c "$(curl -fsSL https://raw.githubusercontent.com/theos/theos/master/bin/install-theos)" || true
-          if [ ! -d "$HOME/theos" ]; then
-            git clone --recursive https://github.com/theos/theos.git "$HOME/theos"
-          fi
-          brew install ldid xz || true
+          bash -c "$(curl -fsSL https://raw.githubusercontent.com/theos/theos/master/bin/install-theos)"
+          echo "$THEOS/toolchain/linux/iphone/bin" >> $GITHUB_PATH
 
       - name: Build
         run: |
-          make THEOS="$HOME/theos"
+          make THEOS="$THEOS"
           mkdir -p out
-          DYLIB=$(find .theos -name 'BSDodge.dylib' -type f | head -n 1)
+          DYLIB=$(find .theos/obj -name 'BSDodge.dylib' -type f | head -n 1)
           echo "dylib: $DYLIB"
           cp "$DYLIB" out/BSDodge.dylib
-          lipo -info out/BSDodge.dylib || true
+          ls -la out/
 
       - uses: actions/upload-artifact@v4
         with:
